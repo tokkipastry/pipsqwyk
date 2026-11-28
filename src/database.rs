@@ -57,19 +57,23 @@ impl Database {
 
     /// I think this might work,, unable to test currently
     /// TODO: test this
-    pub async fn change_user(&self, user: User, new_auth: UserAuth) -> Result<User, DbErr> {
+    pub async fn change_user(&self, user: User) -> Result<User, DbErr> {
         let id = user.get_id();
 
-        let mut model = crate::user::ActiveModel {
+        let ou = if let Some(ou) = self.get_user(id).await {
+            ou
+        } else {
+            todo!("error")
+        };
+
+        let model = crate::user::ActiveModel {
             id: Set(user.get_id()),
             auth: Set(user.get_auth().map(|a| a.to_string())),
         };
 
-        model.clone().delete(&self.0).await.unwrap();
+        model.delete(&self.0).await.unwrap();
 
-        model.auth = Set(Some(new_auth.to_string()));
-
-        model.insert(&self.0).await.map(|u| User::from(u))
+        self.add_user(user).await
     }
 
     pub async fn get_user(&self, user_id: u32) -> Option<User> {

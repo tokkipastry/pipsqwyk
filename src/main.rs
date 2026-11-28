@@ -160,9 +160,9 @@ async fn handle_socket(ws: WebSocket, state: AppState) {
                     continue;
                 }
 
-                
-
-                todo!()
+                let mut user = user; // make mutable now
+                user.new_password(&new_password);
+                state.db.change_user(user).await.unwrap();
             }
 
             WebsocketMessage::DeleteUser { id, password } => {
