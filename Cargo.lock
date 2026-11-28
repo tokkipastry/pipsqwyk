@@ -1749,6 +1749,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
 
 [[package]]
+name = "pipsqwyk"
+version = "0.1.0"
+dependencies = [
+ "argon2",
+ "axum",
+ "futures-util",
+ "getrandom 0.4.3",
+ "rand_core 0.10.1",
+ "sea-orm",
+ "serde",
+ "serde_json",
+ "tokio",
+ "toml",
+]
+
+[[package]]
 name = "pkg-config"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2531,22 +2547,6 @@ dependencies = [
  "tracing",
  "url",
  "uuid",
-]
-
-[[package]]
-name = "sqwyk"
-version = "0.1.0"
-dependencies = [
- "argon2",
- "axum",
- "futures-util",
- "getrandom 0.4.3",
- "rand_core 0.10.1",
- "sea-orm",
- "serde",
- "serde_json",
- "tokio",
- "toml",
 ]
 
 [[package]]
