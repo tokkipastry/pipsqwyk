@@ -19,6 +19,7 @@ mod websocket_message;
 
 #[derive(Clone)]
 struct AppState {
+    #[allow(dead_code)]
     config: config::Config,
     db: database::Database,
     connections: Connections,
@@ -154,7 +155,7 @@ async fn handle_socket(ws: WebSocket, state: AppState) {
             }
 
             WebsocketMessage::SendMessage(p_message) => {
-                let Some(me) = authed else {
+                if authed.is_none() {
                     tx.send("{\"error\":\"unauthenticated\"}".into()).ok();
                     continue;
                 };

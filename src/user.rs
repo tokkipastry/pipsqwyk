@@ -42,13 +42,13 @@ impl User {
         self.id
     }
 
-    pub fn is_local(&self) -> bool {
-        self.auth.is_some()
-    }
+    // pub fn is_local(&self) -> bool {
+    //     self.auth.is_some()
+    // }
 
-    pub fn is_external(&self) -> bool {
-        !self.is_local()
-    }
+    // pub fn is_external(&self) -> bool {
+    //     !self.is_local()
+    // }
 
     pub fn get_auth(&self) -> Option<&UserAuth> {
         self.auth.as_ref()
@@ -58,9 +58,9 @@ impl User {
         self.auth = Some(UserAuth::new(password));
     }
 
-    pub fn change_auth(&mut self, new_auth: UserAuth) {
-        self.auth = Some(new_auth);
-    }
+    // pub fn change_auth(&mut self, new_auth: UserAuth) {
+    //     self.auth = Some(new_auth);
+    // }
 
     pub fn verify(&self, password: &str) -> bool {
         if let Some(auth) = &self.auth
