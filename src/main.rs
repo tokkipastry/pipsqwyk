@@ -170,7 +170,19 @@ async fn handle_socket(ws: WebSocket, state: AppState) {
             }
 
             WebsocketMessage::DeleteUser { id, password } => {
-                // TODO: delete user account
+                let user = if let Some(u) = state.db.get_user(id).await {
+                    u
+                } else {
+                    tx.send("{\"error\":\"unknown user\"}".into()).ok();
+                    continue;
+                };
+
+                if !user.verify(&password) {
+                    tx.send("{\"error\":\"incorrect password\"}".into()).ok();
+                    continue;
+                }
+
+                state.db.delete_user(user).await.unwrap();
             }
 
             WebsocketMessage::SendMessage(p_message) => {

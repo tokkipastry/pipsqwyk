@@ -55,15 +55,11 @@ impl Database {
         user.insert(&self.0).await.map(|u| User::from(u))
     }
 
-    /// I think this might work,, unable to test currently
-    /// TODO: test this
-    pub async fn change_user(&self, user: User) -> Result<User, DbErr> {
-        let id = user.get_id();
-
-        let ou = if let Some(ou) = self.get_user(id).await {
-            ou
+    pub async fn delete_user_by_id(&self, id: u32) -> Result<(), DbErr> {
+        let user = if let Some(u) = self.get_user(id).await {
+            u
         } else {
-            todo!("error")
+            return Err(DbErr::Custom("user id does not exist".to_owned()))
         };
 
         let model = crate::user::ActiveModel {
@@ -73,7 +69,15 @@ impl Database {
 
         model.delete(&self.0).await.unwrap();
 
-        self.add_user(user).await
+        Ok(())
+    }
+
+    /// I think this might work,, unable to test currently
+    /// TODO: test this
+    pub async fn change_user(&self, new_user: User) -> Result<User, DbErr> {
+        let id = new_user.get_id();
+        self.delete_user_by_id(id).await?;
+        self.add_user(new_user).await
     }
 
     pub async fn get_user(&self, user_id: u32) -> Option<User> {

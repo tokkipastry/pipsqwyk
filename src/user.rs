@@ -11,7 +11,7 @@ use std::str::FromStr;
 ///
 /// - `auth.is_none()` is a federated/external user.
 /// - PartialEq/Eq ignores auth.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct User {
     id: u32,
     auth: Option<UserAuth>,
@@ -134,7 +134,7 @@ fn user_parse() {
     assert_eq!(user, u.parse().unwrap());
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct UserAuth(PasswordHash);
 
 impl UserAuth {
