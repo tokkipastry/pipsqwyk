@@ -11,5 +11,9 @@ pub enum WebsocketMessage {
         password: String,
         new_password: String,
     },
+    DeleteUser {
+        id: u32,
+        password: String,
+    },
     SendMessage(super::message::Message),
 }

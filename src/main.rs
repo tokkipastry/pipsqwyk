@@ -154,6 +154,10 @@ async fn handle_socket(ws: WebSocket, state: AppState) {
                 }
             }
 
+            WebsocketMessage::DeleteUser { id, password } => {
+                // TODO: delete user account
+            }
+
             WebsocketMessage::SendMessage(p_message) => {
                 if authed.is_none() {
                     tx.send("{\"error\":\"unauthenticated\"}".into()).ok();
