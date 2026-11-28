@@ -182,7 +182,7 @@ async fn handle_socket(ws: WebSocket, state: AppState) {
                     continue;
                 }
 
-                state.db.delete_user(user).await.unwrap();
+                state.db.delete_user_by_id(user.get_id()).await.unwrap();
             }
 
             WebsocketMessage::SendMessage(p_message) => {
