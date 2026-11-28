@@ -1,0 +1,3 @@
+server_name = "localhost"
+database = "sqlite://debug.db?mode=rwc"
+root_password = "penis"
