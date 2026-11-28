@@ -147,7 +147,11 @@ async fn handle_socket(ws: WebSocket, state: AppState) {
                 }
             }
 
-            WebsocketMessage::ChangePassword { id, password, new_password } => {
+            WebsocketMessage::ChangePassword {
+                id,
+                password,
+                new_password,
+            } => {
                 let user = if let Some(u) = state.db.get_user(id).await {
                     u
                 } else {

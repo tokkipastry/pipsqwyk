@@ -1,5 +1,5 @@
-use crate::{config::Config, user};
 use crate::user::{User, UserAuth};
+use crate::{config::Config, user};
 use sea_orm::{
     ActiveModelTrait, ConnectOptions, ConnectionTrait, Database as SeaDatabase, DatabaseConnection,
     DbErr, EntityTrait, Set, Statement,
