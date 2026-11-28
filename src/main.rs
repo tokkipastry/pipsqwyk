@@ -147,11 +147,22 @@ async fn handle_socket(ws: WebSocket, state: AppState) {
                 }
             }
 
-            WebsocketMessage::ChangePassword { .. } => {
-                if authed.is_none() {
-                    tx.send("{\"error\":\"unauthenticated\"}".into()).ok();
+            WebsocketMessage::ChangePassword { id, password, new_password } => {
+                let user = if let Some(u) = state.db.get_user(id).await {
+                    u
+                } else {
+                    tx.send("{\"error\":\"unknown user\"}".into()).ok();
+                    continue;
+                };
+
+                if !user.verify(&password) {
+                    tx.send("{\"error\":\"incorrect password\"}".into()).ok();
                     continue;
                 }
+
+                
+
+                todo!()
             }
 
             WebsocketMessage::DeleteUser { id, password } => {

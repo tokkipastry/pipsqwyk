@@ -1,5 +1,5 @@
-use crate::config::Config;
-use crate::user::User;
+use crate::{config::Config, user};
+use crate::user::{User, UserAuth};
 use sea_orm::{
     ActiveModelTrait, ConnectOptions, ConnectionTrait, Database as SeaDatabase, DatabaseConnection,
     DbErr, EntityTrait, Set, Statement,
@@ -53,6 +53,23 @@ impl Database {
         };
 
         user.insert(&self.0).await.map(|u| User::from(u))
+    }
+
+    /// I think this might work,, unable to test currently
+    /// TODO: test this
+    pub async fn change_user(&self, user: User, new_auth: UserAuth) -> Result<User, DbErr> {
+        let id = user.get_id();
+
+        let mut model = crate::user::ActiveModel {
+            id: Set(user.get_id()),
+            auth: Set(user.get_auth().map(|a| a.to_string())),
+        };
+
+        model.clone().delete(&self.0).await.unwrap();
+
+        model.auth = Set(Some(new_auth.to_string()));
+
+        model.insert(&self.0).await.map(|u| User::from(u))
     }
 
     pub async fn get_user(&self, user_id: u32) -> Option<User> {
