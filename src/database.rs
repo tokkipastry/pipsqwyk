@@ -41,7 +41,7 @@ impl Database {
     }
 
     pub async fn add_user(&self, user: User) -> Result<User, DbErr> {
-        let user = crate::user::db::ActiveModel {
+        let user = crate::user::ActiveModel {
             id: Set(user.get_id()),
             auth: Set(user.get_auth().map(|a| a.to_string())),
         };
@@ -50,7 +50,7 @@ impl Database {
     }
 
     pub async fn get_user(&self, user_id: u32) -> Option<User> {
-        let user: Option<crate::user::db::Model> = crate::user::db::Entity::find_by_id(user_id).one(&self.0).await.ok()?;
+        let user: Option<crate::user::Model> = crate::user::Entity::find_by_id(user_id).one(&self.0).await.ok()?;
         user.map(|u| User::from(u))
     }
 }

@@ -2348,22 +2348,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sqker"
-version = "0.1.0"
-dependencies = [
- "argon2",
- "axum",
- "futures-util",
- "getrandom 0.4.3",
- "rand_core 0.10.1",
- "sea-orm",
- "serde",
- "serde_json",
- "tokio",
- "toml",
-]
-
-[[package]]
 name = "sqlx"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2547,6 +2531,22 @@ dependencies = [
  "tracing",
  "url",
  "uuid",
+]
+
+[[package]]
+name = "sqwyk"
+version = "0.1.0"
+dependencies = [
+ "argon2",
+ "axum",
+ "futures-util",
+ "getrandom 0.4.3",
+ "rand_core 0.10.1",
+ "sea-orm",
+ "serde",
+ "serde_json",
+ "tokio",
+ "toml",
 ]
 
 [[package]]

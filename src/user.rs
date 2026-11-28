@@ -112,8 +112,8 @@ impl PartialEq for User {
     }
 }
 
-impl From<db::Model> for User {
-    fn from(model: db::Model) -> Self {
+impl From<Model> for User {
+    fn from(model: Model) -> Self {
         Self {
             id: model.id,
             auth: model.auth.map(|s| s.parse().ok()).flatten(),
@@ -167,9 +167,7 @@ impl FromStr for UserAuth {
     }
 }
 
-pub mod db {
     use sea_orm::entity::prelude::*;
-    use crate::user::User;
 
     #[sea_orm::model]
     #[derive(Clone, Debug, PartialEq, Eq, DeriveEntityModel)]
@@ -189,4 +187,3 @@ pub mod db {
             }
         }
     }
-}

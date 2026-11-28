@@ -12,7 +12,6 @@ use crate::user::{User, UserAuth};
 use crate::websocket_message::WebsocketMessage;
 
 mod user;
-mod entity;
 mod database;
 mod message;
 mod websocket_message;
