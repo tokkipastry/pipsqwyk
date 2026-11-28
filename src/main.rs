@@ -1,28 +1,27 @@
+use crate::user::{User, UserAuth};
+use crate::websocket_message::WebsocketMessage;
+use axum::Router;
+use axum::extract::ws::{Message, WebSocket};
+use axum::extract::{State, WebSocketUpgrade};
+use axum::response::IntoResponse;
+use axum::routing::{get, post};
 use futures_util::{SinkExt, StreamExt};
 use std::collections::HashMap;
 use std::sync::Arc;
-use axum::extract::{State, WebSocketUpgrade};
-use axum::extract::ws::{Message, WebSocket};
-use axum::response::IntoResponse;
-use axum::Router;
-use axum::routing::{get, post};
-use tokio::sync::{mpsc, Mutex};
 use tokio::sync::mpsc::UnboundedSender;
-use crate::user::{User, UserAuth};
-use crate::websocket_message::WebsocketMessage;
+use tokio::sync::{Mutex, mpsc};
 
-mod user;
+mod config;
 mod database;
 mod message;
+mod user;
 mod websocket_message;
-mod config;
 
 #[derive(Clone)]
 struct AppState {
     config: config::Config,
     db: database::Database,
     connections: Connections,
-
 }
 
 #[tokio::main]
@@ -50,15 +49,14 @@ async fn main() {
         .nest("/feed", fed_routes)
         .with_state(state);
 
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await.unwrap();
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
+        .await
+        .unwrap();
     axum::serve(listener, app).await.unwrap();
 }
 
 async fn user_create(State(state): State<AppState>, password: String) -> impl IntoResponse {
-    let user = User::new(
-        getrandom::u32().unwrap(),
-        Some(UserAuth::new(&password)),
-    );
+    let user = User::new(getrandom::u32().unwrap(), Some(UserAuth::new(&password)));
 
     let user = state.db.add_user(user).await.unwrap();
     user.to_string()
@@ -163,7 +161,8 @@ async fn handle_socket(ws: WebSocket, state: AppState) {
 
                 let msg = p_message;
 
-                let delivered = state.connections
+                let delivered = state
+                    .connections
                     .send_to(msg.receiving_user, &WebsocketMessage::SendMessage(msg))
                     .await;
 

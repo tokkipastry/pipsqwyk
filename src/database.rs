@@ -1,6 +1,9 @@
-use sea_orm::{DatabaseConnection, ConnectOptions, Database as SeaDatabase, DbErr, ActiveModelTrait, Set, EntityTrait, ConnectionTrait, Statement};
 use crate::config::Config;
 use crate::user::User;
+use sea_orm::{
+    ActiveModelTrait, ConnectOptions, ConnectionTrait, Database as SeaDatabase, DatabaseConnection,
+    DbErr, EntityTrait, Set, Statement,
+};
 
 #[derive(Clone)]
 pub struct Database(DatabaseConnection);
@@ -20,10 +23,13 @@ impl Database {
         // let null = User::null();
         // let root = User::root();
 
-        self.0.execute_raw(Statement::from_string(
-            sea_orm::DatabaseBackend::Sqlite,
-            "CREATE TABLE IF NOT EXISTS user (id INTEGER PRIMARY KEY, auth TEXT)",
-        )).await.unwrap();
+        self.0
+            .execute_raw(Statement::from_string(
+                sea_orm::DatabaseBackend::Sqlite,
+                "CREATE TABLE IF NOT EXISTS user (id INTEGER PRIMARY KEY, auth TEXT)",
+            ))
+            .await
+            .unwrap();
 
         let null_exists = self.get_user(0).await.is_some();
         let root_exists = self.get_user(0).await.is_some();
@@ -50,8 +56,10 @@ impl Database {
     }
 
     pub async fn get_user(&self, user_id: u32) -> Option<User> {
-        let user: Option<crate::user::Model> = crate::user::Entity::find_by_id(user_id).one(&self.0).await.ok()?;
+        let user: Option<crate::user::Model> = crate::user::Entity::find_by_id(user_id)
+            .one(&self.0)
+            .await
+            .ok()?;
         user.map(|u| User::from(u))
     }
 }
-

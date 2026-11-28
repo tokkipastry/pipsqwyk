@@ -1,8 +1,8 @@
+use argon2::password_hash::phc;
+use argon2::{PasswordHash, PasswordHasher, PasswordVerifier};
 use std::fmt::{Display, Formatter};
 use std::num::ParseIntError;
 use std::str::FromStr;
-use argon2::{PasswordHasher, PasswordHash, PasswordVerifier};
-use argon2::password_hash::phc;
 
 /// # User
 /// structure containing a user's ID and authentication data.
@@ -18,7 +18,6 @@ pub struct User {
 }
 
 impl User {
-
     /// Creates a new instance of `User` `auth` is optional.
     pub fn new(id: impl Into<Self>, auth: Option<UserAuth>) -> Self {
         let mut user = id.into();
@@ -32,17 +31,11 @@ impl User {
     }
 
     pub const fn null() -> Self {
-        Self {
-            id: 0,
-            auth: None,
-        }
+        Self { id: 0, auth: None }
     }
 
     pub const fn root() -> Self {
-        Self {
-            id: 1,
-            auth: None,
-        }
+        Self { id: 1, auth: None }
     }
 
     pub fn get_id(&self) -> u32 {
@@ -70,7 +63,9 @@ impl User {
     }
 
     pub fn verify(&self, password: &str) -> bool {
-        if let Some(auth) = &self.auth && auth.verify(password) {
+        if let Some(auth) = &self.auth
+            && auth.verify(password)
+        {
             true
         } else {
             false
@@ -100,9 +95,7 @@ impl FromStr for User {
 
 impl From<u32> for User {
     fn from(id: u32) -> Self {
-        Self {
-            id, auth: None
-        }
+        Self { id, auth: None }
     }
 }
 
@@ -134,7 +127,10 @@ fn user_print() {
 #[test]
 fn user_parse() {
     let u = "12345678";
-    let user = User { id: 0x12345678, auth: None };
+    let user = User {
+        id: 0x12345678,
+        auth: None,
+    };
     assert_eq!(user, u.parse().unwrap());
 }
 
@@ -167,23 +163,23 @@ impl FromStr for UserAuth {
     }
 }
 
-    use sea_orm::entity::prelude::*;
+use sea_orm::entity::prelude::*;
 
-    #[sea_orm::model]
-    #[derive(Clone, Debug, PartialEq, Eq, DeriveEntityModel)]
-    #[sea_orm(table_name = "user")]
-    pub struct Model {
-        #[sea_orm(primary_key)]
-        pub id: u32,
-        pub auth: Option<String>,
-    }
+#[sea_orm::model]
+#[derive(Clone, Debug, PartialEq, Eq, DeriveEntityModel)]
+#[sea_orm(table_name = "user")]
+pub struct Model {
+    #[sea_orm(primary_key)]
+    pub id: u32,
+    pub auth: Option<String>,
+}
 
-    impl ActiveModelBehavior for ActiveModel {}
-    impl From<super::User> for Model {
-        fn from(value: User) -> Self {
-            Self {
-                id: value.id,
-                auth: value.auth.map(|a| a.to_string()),
-            }
+impl ActiveModelBehavior for ActiveModel {}
+impl From<super::User> for Model {
+    fn from(value: User) -> Self {
+        Self {
+            id: value.id,
+            auth: value.auth.map(|a| a.to_string()),
         }
     }
+}
